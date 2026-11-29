@@ -1,0 +1,131 @@
+/* ---------- Speak button ---------- */
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease);
+}
+.speak-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.entry__actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ---------- Listening ---------- */
+.listen {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 0.8rem;
+}
+.listen__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+}
+.heard {
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  font-size: 1.05rem;
+  font-weight: 600;
+  min-height: 3rem;
+}
+
+/* Animated "voice bars" inside the listening pill */
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9rem;
+}
+.bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ok);
+  transform-origin: bottom;
+  animation: bar 0.9s ease-in-out infinite;
+}
+.bars i:nth-child(2) { animation-delay: -0.3s; }
+.bars i:nth-child(3) { animation-delay: -0.6s; }
+.bars i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes bar {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+/* ---------- Consent notice ---------- */
+.consent {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--warm);
+  background: var(--warm-soft);
+}
+.consent h3 {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.consent ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.consent .panel__actions {
+  margin-top: 1rem;
+}
+.steps-inline {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* ---------- Voice settings ---------- */
+.vset {
+  padding: 0.3rem 1.4rem;
+  background: var(--glass);
+}
+.vset summary {
+  display: flex;
+  align-items: center;
+  min-height: 3.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vset__body {
+  display: grid;
+  gap: 1rem;
+  padding: 0.4rem 0 1.2rem;
+}
+.field--col {
+  display: grid;
+  gap: 0.4rem;
+}
+.select--wide {
+  max-width: 100%;
+  width: 100%;
+}
+.range {
+  width: 100%;
+  min-height: var(--touch);
+  accent-color: var(--accent);
+}

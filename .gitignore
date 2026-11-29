@@ -31,3 +31,9 @@ ml/artifacts/*
 .env.*
 .DS_Store
 Thumbs.db
+
+# MediaPipe runtime files (re-created by scripts/fetch_mediapipe.sh)
+apps/web/public/mediapipe/
+
+# Landmark samples
+*.landmarks.json

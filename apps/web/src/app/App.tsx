@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './Layout'
 import Welcome from './pages/Welcome'
 import About from './pages/About'
+import Setup from './pages/Setup'
+import Conversation from './pages/Conversation'
 import ComingSoon from './pages/ComingSoon'
 
 export default function App() {
@@ -10,26 +12,8 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Welcome />} />
         <Route path="about" element={<About />} />
-        <Route
-          path="setup"
-          element={
-            <ComingSoon
-              part="Part 4"
-              title="Camera setup"
-              text="Explains why the camera is needed, asks permission only after you press a button, and shows a framing guide with clear error messages."
-            />
-          }
-        />
-        <Route
-          path="conversation"
-          element={
-            <ComingSoon
-              part="Part 6"
-              title="Conversation"
-              text="Live preview, prediction card, the “not sure, please repeat” state, editable text and an explicit Confirm step."
-            />
-          }
-        />
+        <Route path="setup" element={<Setup />} />
+        <Route path="conversation" element={<Conversation />} />
         <Route
           path="vocabulary"
           element={

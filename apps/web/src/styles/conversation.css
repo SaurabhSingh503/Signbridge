@@ -1,0 +1,250 @@
+.convo {
+  padding-block: clamp(1.5rem, 5vh, 3.5rem) 4rem;
+}
+.convo .btn {
+  text-decoration: none;
+}
+.convo a:not(.btn) {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Simulation banner ---------- */
+.sim-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.6rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--warm);
+  background: var(--warm-soft);
+}
+.sim-banner p {
+  font-size: 0.95rem;
+}
+
+/* ---------- Grid ---------- */
+.convo__grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 62rem) {
+  .convo__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(24rem, 1fr);
+    gap: 2rem;
+  }
+  .convo__right {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+.convo__left,
+.convo__right {
+  display: grid;
+  gap: 1rem;
+}
+.convo__left .cam-controls {
+  margin-top: 0;
+}
+
+/* ---------- Text inputs ---------- */
+.input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+}
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ---------- Prediction card ---------- */
+.pcard {
+  position: relative;
+  padding: clamp(1.3rem, 2vw, 1.9rem);
+  background: var(--glass);
+  transition: border-color var(--dur-2);
+}
+.pcard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  width: 3.5rem;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--accent), var(--warm));
+}
+.pcard--candidate {
+  border-color: var(--accent);
+}
+.pcard--unsure {
+  border-color: var(--warm);
+}
+.pcard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.pcard__idle {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-top: 0.8rem;
+  min-height: 7rem;
+  align-content: center;
+}
+.pcard__idle p {
+  opacity: 0.85;
+}
+.pcard__row {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.pcard .ring {
+  width: 7.5rem;
+}
+.pcard .ring__value {
+  font-size: 1.6rem;
+}
+.pcard__body {
+  flex: 1 1 14rem;
+  display: grid;
+  gap: 0.7rem;
+}
+.pcard__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.8vw + 0.7rem, 2.1rem);
+  line-height: 1.2;
+}
+.pcard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pcard__edit {
+  display: grid;
+  gap: 0.7rem;
+}
+
+/* ---------- Transcript ---------- */
+.transcript {
+  padding: 1.3rem 1.4rem 1.5rem;
+  background: var(--glass);
+}
+.transcript__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.transcript__head h2 {
+  font-size: 1.5rem;
+}
+.transcript__confirm {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+.transcript__empty {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+}
+.entries {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0 0.3rem 0 0;
+  display: grid;
+  gap: 0.7rem;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.entry {
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  background: var(--surface);
+}
+.entry--you {
+  border-left-color: var(--accent);
+}
+.entry--them {
+  border-left-color: var(--warm);
+}
+.entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.entry__meta strong {
+  color: var(--text);
+}
+.entry__text {
+  margin-top: 0.3rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.entry__actions {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+.entry__edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.entry__edit .input {
+  flex: 1 1 12rem;
+}
+.link-btn {
+  min-height: var(--touch);
+  padding: 0 0.7rem;
+  background: none;
+  border: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Reply ---------- */
+.reply {
+  padding: 1.3rem 1.4rem 1.5rem;
+  background: var(--glass);
+}
+.reply h2 {
+  font-size: 1.4rem;
+}
+.reply__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.reply__form .input {
+  flex: 1 1 14rem;
+}
+
+@media (max-width: 40rem) {
+  .sim-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
