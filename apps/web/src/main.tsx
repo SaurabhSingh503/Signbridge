@@ -6,6 +6,7 @@ import './styles/tokens.css'
 import './styles/global.css'
 import './styles/components.css'
 import './styles/showcase.css'
+import './styles/laptop.css'
 import { SettingsProvider } from './features/settings/SettingsContext'
 import App from './app/App'
 

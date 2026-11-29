@@ -1,0 +1,174 @@
+/* =========================================================
+   Laptop-first layer. Loaded last, so it overrides earlier CSS.
+   ========================================================= */
+
+/* ---------- Richer light theme ---------- */
+:root[data-theme='light'] {
+  --bg: #f5eee2;
+  --surface: rgba(255, 255, 255, 0.78);
+  --border: rgba(11, 20, 38, 0.16);
+  --accent: #0a7d6f;
+  --warm: #b4630a;
+  --aur1: rgba(16, 170, 150, 0.4);
+  --aur2: rgba(124, 108, 255, 0.3);
+  --aur3: rgba(255, 150, 60, 0.45);
+  --glass: rgba(255, 255, 255, 0.72);
+  --shadow: 0 30px 60px -28px rgba(10, 90, 80, 0.45);
+  --grid-line: rgba(11, 20, 38, 0.09);
+}
+:root,
+:root[data-theme='dark'] {
+  --aur1: rgba(62, 234, 208, 0.38);
+  --aur2: rgba(124, 108, 255, 0.36);
+  --grid-line: rgba(170, 195, 255, 0.09);
+}
+
+/* ---------- Grid texture behind everything ---------- */
+.aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(75% 65% at 50% 38%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(75% 65% at 50% 38%, #000 25%, transparent 100%);
+}
+.aurora span:nth-child(1) { width: 56rem; height: 56rem; }
+.aurora span:nth-child(2) { width: 46rem; height: 46rem; }
+
+/* ---------- Wider container ---------- */
+.container {
+  width: min(92rem, 100% - clamp(2rem, 6vw, 7rem));
+}
+
+/* ---------- Hero: exactly one laptop screen ---------- */
+.hero {
+  min-height: calc(100dvh - 6rem);
+  padding-block: clamp(1.5rem, 4vh, 4rem);
+  gap: clamp(2rem, 4vw, 5rem);
+}
+@media (min-width: 62rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+}
+.hero__title {
+  font-size: clamp(3rem, 4.6vw + 1.2vh, 7rem);
+  line-height: 0.96;
+}
+.grad {
+  background: linear-gradient(100deg, var(--accent) 0%, #6f7cff 50%, var(--warm) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+:root[data-theme='dark'] .grad,
+:root:not([data-theme]) .grad {
+  background-image: linear-gradient(100deg, #3eead0 0%, #8fa2ff 50%, #f4b860 100%);
+}
+.hero__lead {
+  max-width: 40rem;
+  font-size: clamp(1.1rem, 0.5vw + 0.95rem, 1.4rem);
+  color: var(--text);
+  opacity: 0.82;
+}
+.hero__actions .btn--lg {
+  min-height: 3.6rem;
+  padding-inline: 2.1rem;
+}
+
+/* Stage height follows screen height, so nothing overflows a laptop */
+.stage {
+  aspect-ratio: auto;
+  height: clamp(21rem, 54dvh, 42rem);
+}
+.chip { font-size: 0.85rem; padding: 0.5rem 1rem; }
+.caption { margin-inline: 1.5rem; }
+
+/* ---------- Trust row as pills ---------- */
+.trust li {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+}
+.trust li::before { margin-right: 0.5rem; }
+
+/* ---------- Marquee ---------- */
+.marquee {
+  padding-block: 1.6rem;
+  background:
+    linear-gradient(90deg, var(--accent-soft), transparent 30%, transparent 70%, var(--warm-soft)),
+    var(--glass);
+}
+.tag { color: var(--text); opacity: 0.8; }
+
+/* ---------- Sections fill the width ---------- */
+.section { padding-block: clamp(4rem, 10vh, 7.5rem); }
+.section__title {
+  max-width: 24ch;
+  font-size: clamp(2.4rem, 3.6vw + 0.6vh, 4.6rem);
+}
+@media (min-width: 62rem) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .principles { grid-template-columns: repeat(3, 1fr); }
+}
+.spot {
+  padding: 2.2rem 2rem 2.4rem;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--accent), #6f7cff, var(--warm));
+}
+.step__n { font-size: 5rem; -webkit-text-stroke-width: 2px; }
+.step__t, .principles h3 { font-size: clamp(1.6rem, 1.4vw + 0.8rem, 2.2rem); }
+.step__d, .principles p { color: var(--text); opacity: 0.78; font-size: 1.05rem; }
+
+.commit div {
+  padding: 1.4rem 0 0;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--accent), transparent) 1;
+}
+.commit dt {
+  background: linear-gradient(100deg, var(--accent), #6f7cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Call to action: dark navy block in both themes ---------- */
+.cta {
+  padding: clamp(2.5rem, 6vw, 5.5rem);
+  color: #eef1f8;
+  border-color: rgba(170, 195, 255, 0.25);
+  background:
+    radial-gradient(55% 110% at 100% 0%, rgba(62, 234, 208, 0.28), transparent 70%),
+    radial-gradient(45% 100% at 0% 100%, rgba(244, 184, 96, 0.22), transparent 70%),
+    linear-gradient(135deg, #0a1530, #0d2540);
+  box-shadow: 0 40px 80px -40px rgba(10, 21, 48, 0.8);
+}
+.cta h2 { max-width: 16ch; font-size: clamp(2.4rem, 4vw + 0.6vh, 5rem); }
+.cta p { color: #b9c4dd; font-size: 1.2rem; }
+.cta .btn--primary { background: #3eead0; color: #04201c; }
+.cta .btn--secondary {
+  color: #eef1f8;
+  border-color: rgba(238, 241, 248, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Short or small laptop screens ---------- */
+@media (max-height: 760px) and (min-width: 62rem) {
+  .hero__lead { margin-top: 1rem; }
+  .hero__actions { margin-top: 1.4rem; }
+  .trust { margin-top: 1.2rem; }
+  .stage { height: clamp(19rem, 50dvh, 30rem); }
+}
