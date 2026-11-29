@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Builds
+dist/
+build/
+.vite/
+
+# Private data: NEVER commit
+ml/data/raw/*
+ml/data/processed/*
+ml/data/exports/*
+!ml/data/**/.gitkeep
+*.mp4
+*.mov
+*.avi
+*.webm
+consent_forms/
+*.csv.private
+
+# Large model files
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+
+# Secrets and OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
